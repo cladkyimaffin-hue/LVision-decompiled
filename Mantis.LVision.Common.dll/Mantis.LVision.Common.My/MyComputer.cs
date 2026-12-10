@@ -1,12 +1,17 @@
 using System.CodeDom.Compiler;
 using System.ComponentModel;
+using System.Diagnostics;
 using Microsoft.VisualBasic.Devices;
 
-namespace Mantis.LVision.Common.My
+namespace Mantis.LVision.Common.My;
+
+[GeneratedCode("MyTemplate", "11.0.0.0")]
+[EditorBrowsable(EditorBrowsableState.Never)]
+internal class MyComputer : Computer
 {
-	[GeneratedCode("MyTemplate", "10.0.0.0")]
+	[DebuggerHidden]
 	[EditorBrowsable(EditorBrowsableState.Never)]
-	internal class MyComputer : Computer
+	public MyComputer()
 	{
 	}
 }

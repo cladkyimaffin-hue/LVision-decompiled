@@ -1,9 +1,10 @@
 namespace Mantis.LVision.Common;
 
-public enum FrequencyType
+public class FrequencyType
 {
-	Once = 0,
-	Daily = 1,
-	Weekly = 2,
-	Monthly = 3
+	public static readonly string TIMEBASED = "1";
+
+	public static readonly string TIMESUSED = "2";
+
+	public static readonly string COUNTERBASED = "3";
 }

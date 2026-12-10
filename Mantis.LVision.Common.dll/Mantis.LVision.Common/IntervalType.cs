@@ -1,8 +1,8 @@
 namespace Mantis.LVision.Common;
 
-public enum IntervalType
+public class IntervalType
 {
-	Day = 0,
-	Week = 1,
-	Month = 2
+	public static readonly string ONCE = "1";
+
+	public static readonly string FIXED = "2";
 }

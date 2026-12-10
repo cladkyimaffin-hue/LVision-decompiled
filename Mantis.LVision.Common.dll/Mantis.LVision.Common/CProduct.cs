@@ -4,7 +4,5 @@ public class CProduct
 {
 	public int ID;
 
-	public string Code;
-
-	public string Name;
+	public string Description;
 }

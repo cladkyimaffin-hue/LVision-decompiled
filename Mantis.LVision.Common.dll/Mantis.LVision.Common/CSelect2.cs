@@ -1,10 +1,21 @@
+using System;
+
 namespace Mantis.LVision.Common;
 
 public class CSelect2
 {
-	public int ID;
+	public class EventArgsSelect : EventArgs
+	{
+		public int ID;
 
-	public string Code;
+		public string Code;
+	}
 
-	public string Name;
+	public delegate void SelectItemEventHandler(object sender, EventArgsSelect e);
+
+	public int FormType;
+
+	public object FormTag;
+
+	public SelectItemEventHandler SelectItem;
 }

@@ -24,41 +24,41 @@ public class AttrAliasFields
 
 	public string ItemAttr_Value;
 
-	public string ItemAttr_Value2;
+	public string ItemAttr_DomainID;
 
-	public string ItemAttr_Value3;
+	public string Attr_ModifyCompletedLED;
 
-	public string ItemAttr_Value4;
+	public AttrAliasFields(string xAttr_ID, string xAttr_Name, string xAttr_Type, string xAttr_ReadOnly, string xItem_ID, string xItem_MasterID, string xItem_ProductID, string xItemAttr_ID, string xItemAttr_MasterID, string xItemAttr_AttrID, string xItemAttr_Value, string xItemAttr_DomainID)
+	{
+		Attr_ID = xAttr_ID;
+		Attr_Name = xAttr_Name;
+		Attr_Type = xAttr_Type;
+		Attr_ReadOnly = xAttr_ReadOnly;
+		Attr_ModifyCompletedLED = string.Empty;
+		Item_ID = xItem_ID;
+		Item_MasterID = xItem_MasterID;
+		Item_ProductID = xItem_ProductID;
+		ItemAttr_ID = xItemAttr_ID;
+		ItemAttr_MasterID = xItemAttr_MasterID;
+		ItemAttr_AttrID = xItemAttr_AttrID;
+		ItemAttr_Value = xItemAttr_Value;
+		ItemAttr_DomainID = xItemAttr_DomainID;
+	}
 
-	public string ItemAttr_Value5;
-
-	public string ItemAttr_Value6;
-
-	public string ItemAttr_Value7;
-
-	public string ItemAttr_Value8;
-
-	public string ItemAttr_Value9;
-
-	public string ItemAttr_Value10;
-
-	public string ItemAttr_Value11;
-
-	public string ItemAttr_Value12;
-
-	public string ItemAttr_Value13;
-
-	public string ItemAttr_Value14;
-
-	public string ItemAttr_Value15;
-
-	public string ItemAttr_Value16;
-
-	public string ItemAttr_Value17;
-
-	public string ItemAttr_Value18;
-
-	public string ItemAttr_Value19;
-
-	public string ItemAttr_Value20;
+	public AttrAliasFields(string xAttr_ID, string xAttr_Name, string xAttr_Type, string xAttr_ReadOnly, string xItem_ID, string xItem_MasterID, string xItem_ProductID, string xItemAttr_ID, string xItemAttr_MasterID, string xItemAttr_AttrID, string xItemAttr_Value, string xItemAttr_DomainID, string xAttr_ModifyCompletedLED)
+	{
+		Attr_ID = xAttr_ID;
+		Attr_Name = xAttr_Name;
+		Attr_Type = xAttr_Type;
+		Attr_ReadOnly = xAttr_ReadOnly;
+		Attr_ModifyCompletedLED = xAttr_ModifyCompletedLED;
+		Item_ID = xItem_ID;
+		Item_MasterID = xItem_MasterID;
+		Item_ProductID = xItem_ProductID;
+		ItemAttr_ID = xItemAttr_ID;
+		ItemAttr_MasterID = xItemAttr_MasterID;
+		ItemAttr_AttrID = xItemAttr_AttrID;
+		ItemAttr_Value = xItemAttr_Value;
+		ItemAttr_DomainID = xItemAttr_DomainID;
+	}
 }

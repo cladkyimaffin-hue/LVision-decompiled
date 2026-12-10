@@ -1,9 +1,10 @@
 namespace Mantis.LVision.Common;
 
-public enum IsoDocStatus
+public class IsoDocStatus
 {
-	None = 0,
-	Draft = 1,
-	Confirmed = 2,
-	Cancelled = 3
+	public static readonly string NOT_APPROVED = "1";
+
+	public static readonly string APPROVED = "2";
+
+	public static readonly string EXPIRED = "3";
 }

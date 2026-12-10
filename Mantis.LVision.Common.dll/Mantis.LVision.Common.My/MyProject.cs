@@ -8,147 +8,144 @@ using System.Runtime.InteropServices;
 using Microsoft.VisualBasic;
 using Microsoft.VisualBasic.ApplicationServices;
 using Microsoft.VisualBasic.CompilerServices;
-using Microsoft.VisualBasic.Devices;
 using Microsoft.VisualBasic.MyServices.Internal;
 
-namespace Mantis.LVision.Common.My
+namespace Mantis.LVision.Common.My;
+
+[StandardModule]
+[HideModuleName]
+[GeneratedCode("MyTemplate", "11.0.0.0")]
+internal sealed class MyProject
 {
-	[GeneratedCode("MyTemplate", "10.0.0.0")]
-	[HideModuleName]
-	internal sealed class MyProject
+	[EditorBrowsable(EditorBrowsableState.Never)]
+	[MyGroupCollection("System.Web.Services.Protocols.SoapHttpClientProtocol", "Create__Instance__", "Dispose__Instance__", "")]
+	internal sealed class MyWebServices
 	{
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		[MyGroupCollection("System.Web.Services.Protocols.SoapHttpClientProtocol", "Create__Instance__", "Dispose__Instance__", "")]
-		internal sealed class MyWebServices
+		[DebuggerHidden]
+		public override bool Equals(object o)
 		{
-			[DebuggerHidden]
-			[EditorBrowsable(EditorBrowsableState.Never)]
-			public override bool Equals(object o)
-			{
-				return base.Equals(RuntimeHelpers.GetObjectValue(o));
-			}
-
-			[DebuggerHidden]
-			[EditorBrowsable(EditorBrowsableState.Never)]
-			public override int GetHashCode()
-			{
-				return base.GetHashCode();
-			}
-
-			[DebuggerHidden]
-			[EditorBrowsable(EditorBrowsableState.Never)]
-			internal new Type GetType()
-			{
-				return typeof(MyWebServices);
-			}
-
-			[DebuggerHidden]
-			[EditorBrowsable(EditorBrowsableState.Never)]
-			public override string ToString()
-			{
-				return base.ToString();
-			}
-
-			[DebuggerHidden]
-			private static T Create__Instance__<T>(T instance) where T : new()
-			{
-				if (instance == null)
-				{
-					return new T();
-				}
-				return instance;
-			}
-
-			[DebuggerHidden]
-			private void Dispose__Instance__<T>(ref T instance)
-			{
-				instance = default(T);
-			}
-
-			[DebuggerHidden]
-			[EditorBrowsable(EditorBrowsableState.Never)]
-			public MyWebServices()
-			{
-			}
+			return base.Equals(RuntimeHelpers.GetObjectValue(o));
 		}
 
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		[ComVisible(false)]
-		internal sealed class ThreadSafeObjectProvider<T> where T : new()
+		[DebuggerHidden]
+		public override int GetHashCode()
 		{
-			internal T GetInstance
-			{
-				[DebuggerHidden]
-				get
-				{
-					if (m_ThreadStaticValue == null)
-					{
-						m_ThreadStaticValue = new T();
-					}
-					return m_ThreadStaticValue;
-				}
-			}
+			return base.GetHashCode();
+		}
 
-			[DebuggerHidden]
-			[EditorBrowsable(EditorBrowsableState.Never)]
-			public ThreadSafeObjectProvider()
-			{
-			}
+		[EditorBrowsable(EditorBrowsableState.Never)]
+		[DebuggerHidden]
+		internal new Type GetType()
+		{
+			return typeof(MyWebServices);
+		}
 
-			[CompilerGenerated]
-			[ThreadStatic]
-			private static T m_ThreadStaticValue;
+		[EditorBrowsable(EditorBrowsableState.Never)]
+		[DebuggerHidden]
+		public override string ToString()
+		{
+			return base.ToString();
+		}
+
+		[DebuggerHidden]
+		private static T Create__Instance__<T>(T instance) where T : new()
+		{
+			if (instance == null)
+			{
+				return new T();
+			}
+			return instance;
+		}
+
+		[DebuggerHidden]
+		private void Dispose__Instance__<T>(ref T instance)
+		{
+			instance = default;
 		}
 
 		[DebuggerHidden]
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		private MyProject()
+		public MyWebServices()
 		{
 		}
+	}
 
-		internal static MyComputer Computer
-		{
-			[DebuggerHidden]
-			get
-			{
-				return m_ComputerObjectProvider.GetInstance;
-			}
-		}
+	[EditorBrowsable(EditorBrowsableState.Never)]
+	[ComVisible(false)]
+	internal sealed class ThreadSafeObjectProvider<T> where T : new()
+	{
+		private readonly ContextValue<T> m_Context;
 
-		internal static MyApplication Application
+		internal T GetInstance
 		{
 			[DebuggerHidden]
 			get
 			{
-				return m_AppObjectProvider.GetInstance;
+				T val = m_Context.Value;
+				if (val == null)
+				{
+					val = new T();
+					m_Context.Value = val;
+				}
+				return val;
 			}
 		}
 
-		internal static User User
-		{
-			[DebuggerHidden]
-			get
-			{
-				return m_UserObjectProvider.GetInstance;
-			}
-		}
-
+		[DebuggerHidden]
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		internal static MyWebServices WebServices
+		public ThreadSafeObjectProvider()
 		{
-			[DebuggerHidden]
-			get
-			{
-				return m_MyWebServicesObjectProvider.GetInstance;
-			}
+			m_Context = new ContextValue<T>();
 		}
+	}
 
-		private static readonly ThreadSafeObjectProvider<MyComputer> m_ComputerObjectProvider = new ThreadSafeObjectProvider<MyComputer>();
+	private static readonly ThreadSafeObjectProvider<MyComputer> m_ComputerObjectProvider = new ThreadSafeObjectProvider<MyComputer>();
 
-		private static readonly ThreadSafeObjectProvider<MyApplication> m_AppObjectProvider = new ThreadSafeObjectProvider<MyApplication>();
+	private static readonly ThreadSafeObjectProvider<MyApplication> m_AppObjectProvider = new ThreadSafeObjectProvider<MyApplication>();
 
-		private static readonly ThreadSafeObjectProvider<User> m_UserObjectProvider = new ThreadSafeObjectProvider<User>();
+	private static readonly ThreadSafeObjectProvider<User> m_UserObjectProvider = new ThreadSafeObjectProvider<User>();
 
-		private static readonly ThreadSafeObjectProvider<MyWebServices> m_MyWebServicesObjectProvider = new ThreadSafeObjectProvider<MyWebServices>();
+	private static readonly ThreadSafeObjectProvider<MyWebServices> m_MyWebServicesObjectProvider = new ThreadSafeObjectProvider<MyWebServices>();
+
+	[HelpKeyword("My.Computer")]
+	internal static MyComputer Computer
+	{
+		[DebuggerHidden]
+		get
+		{
+			return m_ComputerObjectProvider.GetInstance;
+		}
+	}
+
+	[HelpKeyword("My.Application")]
+	internal static MyApplication Application
+	{
+		[DebuggerHidden]
+		get
+		{
+			return m_AppObjectProvider.GetInstance;
+		}
+	}
+
+	[HelpKeyword("My.User")]
+	internal static User User
+	{
+		[DebuggerHidden]
+		get
+		{
+			return m_UserObjectProvider.GetInstance;
+		}
+	}
+
+	[HelpKeyword("My.WebServices")]
+	internal static MyWebServices WebServices
+	{
+		[DebuggerHidden]
+		get
+		{
+			return m_MyWebServicesObjectProvider.GetInstance;
+		}
 	}
 }

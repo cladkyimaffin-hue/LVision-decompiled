@@ -4,5 +4,5 @@ public struct AttributeList
 {
 	public string Code;
 
-	public string Name;
+	public string Value;
 }

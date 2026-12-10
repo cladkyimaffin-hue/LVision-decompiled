@@ -1,9 +1,12 @@
 namespace Mantis.LVision.Common;
 
-public enum SupportiveJobStatus
+public class SupportiveJobStatus
 {
-	None = 0,
-	Pending = 1,
-	InProgress = 2,
-	Completed = 3
+	public static readonly string FREE = "1";
+
+	public static readonly string PLANNED = "2";
+
+	public static readonly string STARTED = "3";
+
+	public static readonly string COMPLETED = "4";
 }

@@ -6,17 +6,9 @@ public class COrderPack
 {
 	public int DepositorID;
 
-	public int OrderID;
+	public int[] OrderIDs;
 
-	public int PackID;
+	public int[] TaskListIDs;
 
-	public string PackCode;
-
-	public int ProductID;
-
-	public decimal Quantity;
-
-	public int UnitID;
-
-	public DateTime? ExpiryDate;
+	public Action<object, EventArgs> Completed;
 }

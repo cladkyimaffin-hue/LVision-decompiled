@@ -1,8 +1,12 @@
 namespace Mantis.LVision.Common;
 
-public class Dimension
+public enum Dimension
 {
-	public decimal Length;
-	public decimal Width;
-	public decimal Height;
+	DIM_Length = 11,
+	DIM_Area = 12,
+	DIM_Volume = 13,
+	DIM_Weight = 14,
+	DIM_Time = 15,
+	DIM_Discrete = 16,
+	DIM_Other = 98
 }

@@ -2,11 +2,21 @@ namespace Mantis.LVision.Common;
 
 public class CParamCargoOrder
 {
-	public int OrderID;
+	public int ID;
 
-	public int DepositorID;
+	public int PassageNoteID;
 
-	public string OrderCode;
+	public string PassageNoteCode;
 
-	public int Status;
+	public int LogistSiteID;
+
+	public int TransportMeanTypeID;
+
+	public int TransportMeanID;
+
+	public string TransportMean;
+
+	public string TransportMeanNumber;
+
+	public int Affected;
 }

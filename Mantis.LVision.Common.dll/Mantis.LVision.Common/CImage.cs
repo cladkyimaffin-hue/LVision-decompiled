@@ -6,23 +6,20 @@ namespace Mantis.LVision.Common;
 
 public class CImage
 {
-	public static Image LoadFromFile(string path)
+	public static byte[] SerializeImage(Image img)
 	{
-		if (string.IsNullOrEmpty(path) || !File.Exists(path))
-		{
-			return null;
-		}
-		return Image.FromFile(path);
+		MemoryStream memoryStream = new MemoryStream();
+		BinaryFormatterVision.Serialize(memoryStream, img);
+		byte[] result = memoryStream.ToArray();
+		memoryStream.Close();
+		return result;
 	}
 
-	public static byte[] ImageToByteArray(Image image)
+	public static Image DeserializeImage(byte[] data)
 	{
-		if (image == null)
-		{
-			return null;
-		}
-		using MemoryStream memoryStream = new MemoryStream();
-		image.Save(memoryStream, image.RawFormat);
-		return memoryStream.ToArray();
+		MemoryStream memoryStream = new MemoryStream(data);
+		Image result = (Image)BinaryFormatterVision.Deserialize(memoryStream);
+		memoryStream.Close();
+		return result;
 	}
 }

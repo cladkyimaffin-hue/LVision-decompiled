@@ -4,55 +4,84 @@ namespace Mantis.LVision.Common;
 
 public class AttributeTagInfo
 {
-	public int AttrID;
+	public int AttributeID;
 
-	public string AttrCode;
+	public string AttributeType;
 
-	public string AttrName;
+	public enmIsAttribute eIsAttribute;
 
-	public int AttrType;
+	public string AttributeName;
 
-	public bool AttrReadOnly;
+	public string CustomValues;
 
-	public string Value;
+	public DataSet dsList;
 
-	public string Value2;
+	public AttributeTagInfo()
+	{
+	}
 
-	public string Value3;
+	public AttributeTagInfo(int xAttributeID, string xAttributeType, enmIsAttribute xeIsAttribute, string xAttributeName)
+	{
+		AttributeID = xAttributeID;
+		AttributeType = xAttributeType;
+		eIsAttribute = xeIsAttribute;
+		AttributeName = xAttributeName;
+	}
 
-	public string Value4;
-
-	public string Value5;
-
-	public string Value6;
-
-	public string Value7;
-
-	public string Value8;
-
-	public string Value9;
-
-	public string Value10;
-
-	public string Value11;
-
-	public string Value12;
-
-	public string Value13;
-
-	public string Value14;
-
-	public string Value15;
-
-	public string Value16;
-
-	public string Value17;
-
-	public string Value18;
-
-	public string Value19;
-
-	public string Value20;
-
-	public DataRow Row;
+	public new string ToString()
+	{
+		if (eIsAttribute == enmIsAttribute.Customer)
+		{
+			return "Customer";
+		}
+		if (eIsAttribute == enmIsAttribute.CustomerBranch)
+		{
+			return "CustomerBranch";
+		}
+		if (eIsAttribute == enmIsAttribute.DispatchList)
+		{
+			return "DispatchList";
+		}
+		if (eIsAttribute == enmIsAttribute.Document)
+		{
+			return "Document";
+		}
+		if (eIsAttribute == enmIsAttribute.Order)
+		{
+			return "Order";
+		}
+		if (eIsAttribute == enmIsAttribute.PurchaseOrder)
+		{
+			return "PurchaseOrder";
+		}
+		if (eIsAttribute == enmIsAttribute.Receipt)
+		{
+			return "Receipt";
+		}
+		if (eIsAttribute == enmIsAttribute.Returns)
+		{
+			return "Returns";
+		}
+		if (eIsAttribute == enmIsAttribute.Shipment)
+		{
+			return "Shipment";
+		}
+		if (eIsAttribute == enmIsAttribute.Form)
+		{
+			return "Form";
+		}
+		if (eIsAttribute == enmIsAttribute.Stock)
+		{
+			return "Stock";
+		}
+		if (eIsAttribute == enmIsAttribute.Supplier)
+		{
+			return "Supplier";
+		}
+		if (eIsAttribute == enmIsAttribute.Container)
+		{
+			return "Container";
+		}
+		return string.Empty;
+	}
 }

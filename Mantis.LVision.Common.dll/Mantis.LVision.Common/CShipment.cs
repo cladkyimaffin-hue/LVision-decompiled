@@ -1,8 +1,10 @@
+using System.Data;
+
 namespace Mantis.LVision.Common;
 
 public class CShipment
 {
-	public int ID;
+	public DataSet dsShipment;
 
-	public string Code;
+	public DataSet dsOrderShipment;
 }

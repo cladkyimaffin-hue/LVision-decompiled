@@ -1,29 +1,58 @@
-using System.Collections.Generic;
+using System.Collections;
+using System.Runtime.CompilerServices;
+using Microsoft.VisualBasic.CompilerServices;
 
 namespace Mantis.LVision.Common;
 
-public class CPropertyListeners
+public class CPropertyListeners : CollectionBase
 {
-	private readonly List<IPropertyListener> _listeners = new List<IPropertyListener>();
+	private bool mblnPublishingEvents;
 
-	public void Add(IPropertyListener listener)
+	private bool mblnPendingRegistration;
+
+	private CPropertyListeners mPendingPropertyListeners;
+
+	public bool PendingRegistration => mblnPendingRegistration;
+
+	public void PublishEvent(CPropertyEvent pEvent)
 	{
-		if (listener != null && !_listeners.Contains(listener))
+		for (int i = 0; i < InnerList.Count; i = checked(i + 1))
 		{
-			_listeners.Add(listener);
+			object[] array;
+			bool[] array2;
+			NewLateBinding.LateCall(InnerList[i], null, "OnPropertyEvent", array = new object[1] { pEvent }, null, null, array2 = new bool[1] { true }, IgnoreReturn: true);
+			if (array2[0])
+			{
+				pEvent = (CPropertyEvent)Conversions.ChangeType(RuntimeHelpers.GetObjectValue(array[0]), typeof(CPropertyEvent));
+			}
 		}
 	}
 
-	public void Remove(IPropertyListener listener)
+	public IPropertyListener Add(IPropertyListener listener)
 	{
-		_listeners.Remove(listener);
+		InnerList.Add(listener);
+		return listener;
 	}
 
-	public void Notify(string propertyName)
+	public IPropertyListener Item(int Index)
 	{
-		foreach (IPropertyListener listener in _listeners)
+		return (IPropertyListener)InnerList[Index];
+	}
+
+	public void Remove(IPropertyListener plistener)
+	{
+		if (plistener != null)
 		{
-			listener.OnPropertyChanged(propertyName);
+			InnerList.Remove(plistener);
+		}
+	}
+
+	public void Remove(int Index)
+	{
+		IPropertyListener propertyListener = (IPropertyListener)InnerList[Index];
+		if (propertyListener != null)
+		{
+			InnerList.Remove(propertyListener);
 		}
 	}
 }

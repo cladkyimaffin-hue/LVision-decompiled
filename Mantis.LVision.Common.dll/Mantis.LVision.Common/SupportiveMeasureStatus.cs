@@ -1,8 +1,12 @@
 namespace Mantis.LVision.Common;
 
-public enum SupportiveMeasureStatus
+public class SupportiveMeasureStatus
 {
-	None = 0,
-	Active = 1,
-	Inactive = 2
+	public static readonly string xNEW = "1";
+
+	public static readonly string ACTIVE = "2";
+
+	public static readonly string INACTIVE = "3";
+
+	public static readonly string EXPIRED = "4";
 }

@@ -1,5 +1,13 @@
 namespace Mantis.LVision.Common;
 
-public class DepositorAttributes
+public enum DepositorAttributes
 {
+	PURCHASEORDER,
+	RECEIPT,
+	RETURNS,
+	ORDER,
+	CARGO_RECEIPT,
+	CARGO_RECEIPT_CONTAINER,
+	CARGO_ORDER,
+	CARGO_ORDER_CONTAINER
 }

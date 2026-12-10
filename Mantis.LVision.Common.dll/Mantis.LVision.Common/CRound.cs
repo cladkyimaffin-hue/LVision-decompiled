@@ -2,15 +2,45 @@ using System;
 
 namespace Mantis.LVision.Common;
 
-public static class CRound
+public class CRound
 {
-	public static decimal Round(decimal value, int decimals)
+	public enum enmRound
 	{
-		return Math.Round(value, decimals, MidpointRounding.AwayFromZero);
+		ToClosest,
+		Up,
+		Down,
+		ToClosestNonZero
 	}
 
-	public static double Round(double value, int decimals)
+	public static decimal RoundQty(decimal qty, enmRound eRound = enmRound.ToClosest, int digits = 0)
 	{
-		return Math.Round(value, decimals, MidpointRounding.AwayFromZero);
+		decimal result;
+		switch (eRound)
+		{
+		case enmRound.Up:
+		{
+			decimal num = new decimal(Math.Round(Convert.ToDouble(qty) * Math.Pow(10.0, digits), 6));
+			result = new decimal(Math.Round(Convert.ToDouble(Math.Ceiling(num)) / Math.Pow(10.0, digits), 6));
+			break;
+		}
+		case enmRound.Down:
+		{
+			decimal num = new decimal(Math.Round(Convert.ToDouble(qty) * Math.Pow(10.0, digits), 6));
+			result = new decimal(Math.Round(Convert.ToDouble(Math.Floor(num)) / Math.Pow(10.0, digits), 6));
+			break;
+		}
+		case enmRound.ToClosestNonZero:
+		{
+			decimal num = Math.Round(qty, digits);
+			if (decimal.Compare(num, 0m) == 0)
+			{
+				return 1m;
+			}
+			return num;
+		}
+		default:
+			return Math.Round(qty, digits);
+		}
+		return result;
 	}
 }
