@@ -1,6 +1,8 @@
-namespace Mantis.LVision.Common
+namespace Mantis.LVision.Common;
+
+public struct AttributeList
 {
-    public class AttributeList
-    {
-    }
+	public string Code;
+
+	public string Name;
 }
