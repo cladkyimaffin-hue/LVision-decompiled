@@ -1,0 +1,86 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>LVMain</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="LVMain.Desert.tssp" />
+    <None Remove="LVMain.Office2010Black.tssp" />
+    <None Remove="LVMain.Office2010Blue.tssp" />
+    <None Remove="LVMain.Office2010Silver.tssp" />
+    <None Remove="LVMain.TelerikMetro.tssp" />
+    <None Remove="LVMain.TelerikMetroBlue.tssp" />
+    <None Remove="LVMain.Windows7.tssp" />
+    <None Remove="LVMain.Office2013Dark.tssp" />
+    <None Remove="LVMain.Office2013Light.tssp" />
+    <None Remove="LVMain.VisualStudio2012Dark.tssp" />
+    <None Remove="LVMain.VisualStudio2012Light.tssp" />
+    <None Remove="LVMain.Windows8.tssp" />
+    <EmbeddedResource Include="LVMain.Desert.tssp" LogicalName="LVMain.Desert.tssp" />
+    <EmbeddedResource Include="LVMain.Office2010Black.tssp" LogicalName="LVMain.Office2010Black.tssp" />
+    <EmbeddedResource Include="LVMain.Office2010Blue.tssp" LogicalName="LVMain.Office2010Blue.tssp" />
+    <EmbeddedResource Include="LVMain.Office2010Silver.tssp" LogicalName="LVMain.Office2010Silver.tssp" />
+    <EmbeddedResource Include="LVMain.TelerikMetro.tssp" LogicalName="LVMain.TelerikMetro.tssp" />
+    <EmbeddedResource Include="LVMain.TelerikMetroBlue.tssp" LogicalName="LVMain.TelerikMetroBlue.tssp" />
+    <EmbeddedResource Include="LVMain.Windows7.tssp" LogicalName="LVMain.Windows7.tssp" />
+    <EmbeddedResource Include="LVMain.Office2013Dark.tssp" LogicalName="LVMain.Office2013Dark.tssp" />
+    <EmbeddedResource Include="LVMain.Office2013Light.tssp" LogicalName="LVMain.Office2013Light.tssp" />
+    <EmbeddedResource Include="LVMain.VisualStudio2012Dark.tssp" LogicalName="LVMain.VisualStudio2012Dark.tssp" />
+    <EmbeddedResource Include="LVMain.VisualStudio2012Light.tssp" LogicalName="LVMain.VisualStudio2012Light.tssp" />
+    <EmbeddedResource Include="LVMain.Windows8.tssp" LogicalName="LVMain.Windows8.tssp" />
+    <ApplicationConfig Remove="LVMain.exe.config" />
+    <ApplicationConfig Include="LVMain.exe.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Mantis.LVision.Interfaces">
+      <HintPath>C:\LVision\Mantis.LVision.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="Mantis.LVision.WinControls">
+      <HintPath>C:\Lvision-\Mantis.LVision.WinControls.dll</HintPath>
+    </Reference>
+    <Reference Include="Mantis.LVision.Win32">
+      <HintPath>C:\LVision\Mantis.LVision.Win32.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Runtime.Remoting" />
+    <Reference Include="Mantis.LVision.Login">
+      <HintPath>C:\LVision\Mantis.LVision.Login.dll</HintPath>
+    </Reference>
+    <Reference Include="Mantis.LVision.Common">
+      <HintPath>C:\LVision\Mantis.LVision.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Mantis.LVision.Proxy">
+      <HintPath>C:\LVision\Mantis.LVision.Proxy.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Security" />
+    <Reference Include="Mantis.LVision.Windows">
+      <HintPath>C:\Lvision-\Mantis.LVision.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="Mantis.LVision.Users">
+      <HintPath>C:\LVision\Mantis.LVision.Users.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

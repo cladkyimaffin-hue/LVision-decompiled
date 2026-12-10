@@ -1,0 +1,202 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Runtime.InteropServices;
+
+namespace LVMain.SendFileTo;
+
+public class MAPI
+{
+	public enum howTo
+	{
+		MAPI_ORIG,
+		MAPI_TO,
+		MAPI_CC,
+		MAPI_BCC
+	}
+
+	private readonly string[] errors;
+
+	private List<MapiRecipDesc> m_recipients;
+
+	private List<string> m_attachments;
+
+	private int m_lastError;
+
+	private const int MAPI_LOGON_UI = 1;
+
+	private const int MAPI_DIALOG = 8;
+
+	private const int maxAttachments = 20;
+
+	public MAPI()
+	{
+		errors = new string[27]
+		{
+			"OK [0]", "User abort [1]", "General MAPI failure [2]", "MAPI login failure [3]", "Disk full [4]", "Insufficient memory [5]", "Access denied [6]", "-unknown- [7]", "Too many sessions [8]", "Too many files were specified [9]",
+			"Too many recipients were specified [10]", "A specified attachment was not found [11]", "Attachment open failure [12]", "Attachment write failure [13]", "Unknown recipient [14]", "Bad recipient type [15]", "No messages [16]", "Invalid message [17]", "Text too large [18]", "Invalid session [19]",
+			"Type not supported [20]", "A recipient was specified ambiguously [21]", "Message in use [22]", "Network failure [23]", "Invalid edit fields [24]", "Invalid recipients [25]", "Not supported [26]"
+		};
+		m_recipients = new List<MapiRecipDesc>();
+		m_attachments = new List<string>();
+		m_lastError = 0;
+	}
+
+	public bool AddRecipientTo(string email)
+	{
+		return AddRecipient(email, howTo.MAPI_TO);
+	}
+
+	public bool AddRecipientCC(string email)
+	{
+		return AddRecipient(email, howTo.MAPI_TO);
+	}
+
+	public bool AddRecipientBCC(string email)
+	{
+		return AddRecipient(email, howTo.MAPI_TO);
+	}
+
+	public void AddAttachment(string strAttachmentFileName)
+	{
+		m_attachments.Add(strAttachmentFileName);
+	}
+
+	public int SendMailPopup(string strSubject, string strBody)
+	{
+		return SendMail(strSubject, strBody, 9);
+	}
+
+	public int SendMailDirect(string strSubject, string strBody)
+	{
+		return SendMail(strSubject, strBody, 1);
+	}
+
+	[DllImport("MAPI32.DLL")]
+	private static extern int MAPISendMail(IntPtr sess, IntPtr hwnd, MapiMessage message, int flg, int rsv);
+
+	private int SendMail(string strSubject, string strBody, int how)
+	{
+		MapiMessage msg = new MapiMessage();
+		msg.subject = strSubject;
+		msg.noteText = strBody;
+		msg.recips = GetRecipients(ref msg.recipCount);
+		msg.files = GetAttachments(ref msg.fileCount);
+		m_lastError = MAPISendMail(new IntPtr(0), new IntPtr(0), msg, how, 0);
+		if (m_lastError > 1)
+		{
+			throw new Exception("MAPISendMail failed! " + GetLastError());
+		}
+		Cleanup(ref msg);
+		return m_lastError;
+	}
+
+	private bool AddRecipient(string email, howTo howTo)
+	{
+		MapiRecipDesc mapiRecipDesc = new MapiRecipDesc();
+		mapiRecipDesc.recipClass = (int)howTo;
+		mapiRecipDesc.name = email;
+		m_recipients.Add(mapiRecipDesc);
+		return true;
+	}
+
+	private IntPtr GetRecipients(ref int recipCount)
+	{
+		recipCount = 0;
+		if (m_recipients.Count == 0)
+		{
+			return (IntPtr)0;
+		}
+		int num = Marshal.SizeOf(typeof(MapiRecipDesc));
+		checked
+		{
+			IntPtr intPtr = Marshal.AllocHGlobal(m_recipients.Count * num);
+			int num2 = (int)intPtr;
+			foreach (MapiRecipDesc recipient in m_recipients)
+			{
+				Marshal.StructureToPtr(recipient, (IntPtr)num2, fDeleteOld: false);
+				num2 += num;
+			}
+			recipCount = m_recipients.Count;
+			return intPtr;
+		}
+	}
+
+	private IntPtr GetAttachments(ref int fileCount)
+	{
+		fileCount = 0;
+		if (m_attachments == null)
+		{
+			return (IntPtr)0;
+		}
+		if ((m_attachments.Count <= 0) | (m_attachments.Count > 20))
+		{
+			return (IntPtr)0;
+		}
+		int num = Marshal.SizeOf(typeof(MapiFileDesc));
+		checked
+		{
+			IntPtr intPtr = Marshal.AllocHGlobal(m_attachments.Count * num);
+			MapiFileDesc mapiFileDesc = new MapiFileDesc();
+			mapiFileDesc.position = -1;
+			int num2 = (int)intPtr;
+			foreach (string attachment in m_attachments)
+			{
+				mapiFileDesc.name = Path.GetFileName(attachment);
+				mapiFileDesc.path = attachment;
+				Marshal.StructureToPtr(mapiFileDesc, (IntPtr)num2, fDeleteOld: false);
+				num2 += num;
+			}
+			fileCount = m_attachments.Count;
+			return intPtr;
+		}
+	}
+
+	private void Cleanup(ref MapiMessage msg)
+	{
+		int num = Marshal.SizeOf(typeof(MapiRecipDesc));
+		int num2 = 0;
+		checked
+		{
+			if (msg.recips != IntPtr.Zero)
+			{
+				num2 = (int)msg.recips;
+				int num3 = msg.recipCount - 1;
+				int num5 = default;
+				int num4 = num5 + 1;
+				for (num5 = 0; ((num4 >> 31) ^ num5) <= ((num4 >> 31) ^ num3); num5 += num4)
+				{
+					Marshal.DestroyStructure((IntPtr)num2, typeof(MapiRecipDesc));
+					num2 += num;
+				}
+				Marshal.FreeHGlobal(msg.recips);
+			}
+			if (msg.files != IntPtr.Zero)
+			{
+				num = Marshal.SizeOf(typeof(MapiFileDesc));
+				num2 = (int)msg.files;
+				int num6 = msg.fileCount - 1;
+				int num8 = default;
+				int num7 = num8 + 1;
+				for (num8 = 0; ((num7 >> 31) ^ num8) <= ((num7 >> 31) ^ num6); num8 += num7)
+				{
+					Marshal.DestroyStructure((IntPtr)num2, typeof(MapiFileDesc));
+					num2 += num;
+				}
+				Marshal.FreeHGlobal(msg.files);
+			}
+			m_recipients.Clear();
+			m_attachments.Clear();
+			m_lastError = 0;
+		}
+	}
+
+	public string GetLastError()
+	{
+		if (m_lastError <= 26)
+		{
+			return errors[m_lastError];
+		}
+		return "MAPI error [" + m_lastError + "]";
+	}
+}

@@ -1,0 +1,81 @@
+using System;
+using Telerik.WinControls.UI.Localization;
+
+namespace LVMain;
+
+[CLSCompliant(false)]
+public class PdfViewerLocalizationProvider : Telerik.WinControls.UI.Localization.PdfViewerLocalizationProvider
+{
+	public override string GetLocalizedString(string id)
+	{
+		return id switch
+		{
+			"ContextMenuCopy" => MantisLocalizationManager.GetLocalizedString("Copy"), 
+			"ContextMenuDeselectAll" => MantisLocalizationManager.GetLocalizedString("DeselectAll"), 
+			"ContextMenuSelectAll" => MantisLocalizationManager.GetLocalizedString("SelectAll"), 
+			"ContextMenuPrint" => MantisLocalizationManager.GetLocalizedString("Print"), 
+			"NavigatorOpenButton" => MantisLocalizationManager.GetLocalizedString("Open"), 
+			"NavigatorPrintButton" => MantisLocalizationManager.GetLocalizedString("Print"), 
+			"ContextMenuHand" => MantisLocalizationManager.GetLocalizedString("Hand"), 
+			"ContextMenuSelection" => MantisLocalizationManager.GetLocalizedString("Select"), 
+			"ContextMenuPreviousPage" => MantisLocalizationManager.GetLocalizedString("PerviousPage"), 
+			"ContextMenuNextPage" => MantisLocalizationManager.GetLocalizedString("NextPage"), 
+			"ContextMenuFind" => MantisLocalizationManager.GetLocalizedString("FindNext"), 
+			"RotateCounterclockwiseButton" => MantisLocalizationManager.GetLocalizedString("RotateCounterclockwise"), 
+			"RotateClockwiseButton" => MantisLocalizationManager.GetLocalizedString("RotateClockwise"), 
+			"NavigatorPreviousPageButton" => MantisLocalizationManager.GetLocalizedString("PerviousPage"), 
+			"NavigatorNextPageButton" => MantisLocalizationManager.GetLocalizedString("NextPage"), 
+			"NavigatorCurrentPageTextBox" => MantisLocalizationManager.GetLocalizedString("CurrentPage"), 
+			"NavigatorTotalPagesLabel" => MantisLocalizationManager.GetLocalizedString("TotalPages"), 
+			"NavigatorZoomInButton" => MantisLocalizationManager.GetLocalizedString("ZoomIn"), 
+			"NavigatorZoomOutButton" => MantisLocalizationManager.GetLocalizedString("ZoomOut"), 
+			"NavigatorZoomDropDown" => MantisLocalizationManager.GetLocalizedString("ZoomDropDown"), 
+			"NavigatorHandToolButton" => MantisLocalizationManager.GetLocalizedString("HandTool"), 
+			"NavigatorSelectToolButton" => MantisLocalizationManager.GetLocalizedString("Select"), 
+			"NavigatorFindNextButton" => MantisLocalizationManager.GetLocalizedString("FindNext"), 
+			"NavigatorFindPreviousButton" => MantisLocalizationManager.GetLocalizedString("FindPrevious"), 
+			"NavigatorSearchTextBox" => MantisLocalizationManager.GetLocalizedString("Search"), 
+			"NavigatorNoResultMessage" => MantisLocalizationManager.GetLocalizedString("NoResultMessage"), 
+			"NavigatorNoResultMessageHeader" => MantisLocalizationManager.GetLocalizedString("Information"), 
+			"NavigatorDefaultStrip" => MantisLocalizationManager.GetLocalizedString("DefaultStrip"), 
+			"PrintPreviewGroupBoxPreview" => MantisLocalizationManager.GetLocalizedString("LED_Preview"), 
+			"PrintPreviewGroupBoxOrientation" => MantisLocalizationManager.GetLocalizedString("Orientation"), 
+			"PrintPreviewGroupBoxSettings" => MantisLocalizationManager.GetLocalizedString("RP_Settings"), 
+			"PrintPreviewButtonPrint" => MantisLocalizationManager.GetLocalizedString("Print"), 
+			"PrintPreviewButtonCancel" => MantisLocalizationManager.GetLocalizedString("Cancel"), 
+			"PrintPreviewButtonWatermark" => MantisLocalizationManager.GetLocalizedString("Watermark"), 
+			"PrintPreviewButtonSettings" => MantisLocalizationManager.GetLocalizedString("PrintPreviewSettings"), 
+			"PrintPreviewLabelPageSizeInches" => MantisLocalizationManager.GetLocalizedString("PageSizeInches"), 
+			"PrintPreviewLabelPageSizeCm" => MantisLocalizationManager.GetLocalizedString("PageSizeCm"), 
+			"PrintPreviewLabelScale" => MantisLocalizationManager.GetLocalizedString("Scale"), 
+			"PrintPreviewLabelCurrentPage" => MantisLocalizationManager.GetLocalizedString("CurrentPageLabel"), 
+			"PrintPreviewFormTitle" => MantisLocalizationManager.GetLocalizedString("PrintPreview"), 
+			"PrintPreviewPrintError" => MantisLocalizationManager.GetLocalizedString("PrintError"), 
+			"PrintPreviewRadioPortrait" => MantisLocalizationManager.GetLocalizedString("Portrait"), 
+			"PrintPreviewRadioLandscape" => MantisLocalizationManager.GetLocalizedString("Landscape"), 
+			"PrintPreviewRadioAuto" => MantisLocalizationManager.GetLocalizedString("Auto"), 
+			"NavigatorFitToWidthButton" => MantisLocalizationManager.GetLocalizedString("FitToWidth"), 
+			"NavigatorFitToPageButton" => MantisLocalizationManager.GetLocalizedString("FitToPage"), 
+			"SaveButton" => MantisLocalizationManager.GetLocalizedString("SaveFileAs"), 
+			"CloseButton" => MantisLocalizationManager.GetLocalizedString("ContextMenuClose"), 
+			"NavigatorShowSignatureButton" => MantisLocalizationManager.GetLocalizedString("ShowSignature"), 
+			"SignaturePanel_Invalid" => MantisLocalizationManager.GetLocalizedString("InvalidSignature"), 
+			"SignaturePanel_Unknown" => MantisLocalizationManager.GetLocalizedString("UnknownSignature"), 
+			"SignaturePanel_Valid" => MantisLocalizationManager.GetLocalizedString("ValidSignature"), 
+			"SignaturePropertiesDialogViewModel_IsDocumentModified_False" => MantisLocalizationManager.GetLocalizedString("SignaturePropertiesDocumentIsNotModified"), 
+			"SignaturePropertiesDialogViewModel_IsDocumentModified_True" => MantisLocalizationManager.GetLocalizedString("SignaturePropertiesDocumentIsModified"), 
+			"SignaturePropertiesDialogViewModel_SignatureIsInvalid" => MantisLocalizationManager.GetLocalizedString("SignaturePropertiesDocumentSignatureIsInvalid"), 
+			"SignaturePropertiesDialogViewModel_SignatureIsUnknown" => MantisLocalizationManager.GetLocalizedString("SignaturePropertiesDocumentSignatureIsUnknown"), 
+			"SignaturePropertiesDialogViewModel_SignatureIsValid" => MantisLocalizationManager.GetLocalizedString("SignaturePropertiesDocumentSignatureIsValid"), 
+			"SignaturePropertiesDialogViewModel_SignerValidity_Unknown" => MantisLocalizationManager.GetLocalizedString("SignaturePropertiesDocumentSignerIsUnknown"), 
+			"SignaturePropertiesDialogViewModel_SignerValidity_UntrustedRoot" => MantisLocalizationManager.GetLocalizedString("SignaturePropertiesDocumentSignerIsUntrusted"), 
+			"SignaturePropertiesDialogViewModel_SignerValidity_Valid" => MantisLocalizationManager.GetLocalizedString("SignaturePropertiesDocumentSignerIsValid"), 
+			"SelectCertButton" => MantisLocalizationManager.GetLocalizedString("Select"), 
+			"SignButton" => MantisLocalizationManager.GetLocalizedString("Sign"), 
+			"EnterAPassTextBox" => MantisLocalizationManager.GetLocalizedString("Password"), 
+			"FixedDocumentViewers_SignaturePropertiesDialog_Validation_SigningTime" => MantisLocalizationManager.GetLocalizedString("SignaturePropertiesValidationSigningTime"), 
+			"FixedDocumentViewers_SignSignatureDialog_CertificateOrPasswordError" => MantisLocalizationManager.GetLocalizedString("SignaturePropertiesCertificateOrPasswordError"), 
+			_ => MantisLocalizationManager.GetLocalizedString(id), 
+		};
+	}
+}
