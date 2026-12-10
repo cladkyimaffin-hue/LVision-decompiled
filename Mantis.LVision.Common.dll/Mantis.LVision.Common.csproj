@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Mantis.LVision.Common</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Mantis.LVision.Interfaces">
+      <HintPath>C:\LVision\Mantis.LVision.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="Mantis.LVision.Win32">
+      <HintPath>C:\LVision\Mantis.LVision.Win32.dll</HintPath>
+    </Reference>
+    <Reference Include="Mantis.LVision.WinControls">
+      <HintPath>C:\Lvision-\Mantis.LVision.WinControls.dll</HintPath>
+    </Reference>
+    <Reference Include="Mantis.LVision.Proxy">
+      <HintPath>C:\LVision\Mantis.LVision.Proxy.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+</Project>
