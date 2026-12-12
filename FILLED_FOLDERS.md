@@ -2,25 +2,26 @@
 
 Большинство папок в репозитории — пустые заглушки (одинаковый хеш пустого дерева
 `d564d0bc3dd917926892c55e3706cc116d5b165e`, внутри только `.gitkeep`). Ниже — таблица
-папок с реальным декомпилированным кодом, подтверждённая прямым просмотром через GitHub.
+папок с реальными файлами; количество считает файлы без `.gitkeep`.
 
-Обновлялась вручную (chat 2026-12-11), статус ЧАСТИ файлов — «не рецензировано».
+Обновлено 2026-12-12: Login проверен по исходникам; для остальных модулей сохранены
+прежние пометки о полноте разбора.
 
 ## Заполненные папки
 
 | Папка | Файлов | Ключевые файлы | Статус разбора |
 |---|---|---|---|
-| `LVMain.exe` | ~90 (ресурсы + 1 подпапка кода) | `LVMain/Security.cs`, `LVMain/CLicense.cs`, `LVMain/LogUsers.cs`, `LVMain/frmPassword.cs`, `LVMain/frmLicense.cs` | Разобрано: лицензирование (`Security`, `CLicense`), почта лицензии (`LogUsers`, не про пароль пользователя) |
-| `Mantis.LVision.Interfaces.dll` | ~210 | `ProductKey.cs`, `CryptoX.cs` | Разобрано полностью: шифрование лицензионного ключа (устаревший CryptoAPI/RC2-подобный путь + новый путь на AES с маркером `414E5F...`) |
-| `Mantis.LVision.Proxy.dll` | ~52 | `WsUsers.cs` | Разобрано: это только тонкий клиент-прокси (`modDebug.ExecuteDebug` → реальная реализация в `Mantis.LVision.Users.dll`), собственной логики входа нет |
-| `Mantis.LVision.DBAccess.Users.dll` | 8 | **`CCrypto.cs`**, `SecurityServer.cs`, `Security.cs`, `LicDetails.cs` | **`CCrypto.cs` разобран и ПОДТВЕРЖДЁН** — это алгоритм шифрования `LV_Users.usr_Password` (AES-256-CBC, фиксированные ключ/IV в коде, свой Base64 с багом). `SecurityServer.cs` в этой сборке — про лицензию, ещё не читали (возможен дубликат логики из `LVMain/SecurityServer.cs`, не проверено) |
-| `Mantis.LVision.Users.dll` | 37 | `CUserInfo.cs`, `CUserTools.cs` | `CUserInfo.cs` — просто DTO. `CUserTools.cs` — вспомогательные функции интерфейса (деревья, гриды), **не содержит вход/проверку пароля**. Не рецензировано: `frmManageUsers.cs`, `frmChangePassword_Design.cs`, `UsersComponent.cs` — вероятные кандидаты на логику смены/проверки пароля при следующем шаге |
-| `Mantis.LVision.Common.dll` | ~95 | — | Декомпилировано, содержимое НЕ рецензировано в чате |
+| `LVMain.exe` | 151 | `LVMain/Security.cs`, `LVMain/CLicense.cs`, `LVMain/LogUsers.cs`, `LVMain/frmPassword.cs`, `LVMain/frmLicense.cs` | Разобрано: лицензирование (`Security`, `CLicense`), почта лицензии (`LogUsers`, не про пароль пользователя) |
+| `Mantis.LVision.Interfaces.dll` | 217 | `ProductKey.cs`, `CryptoX.cs` | Разобрано полностью: шифрование лицензионного ключа (устаревший CryptoAPI/RC2-подобный путь + новый путь на AES с маркером `414E5F...`) |
+| `Mantis.LVision.Proxy.dll` | 58 | `WsUsers.cs` | Разобрано: это только тонкий клиент-прокси (`modDebug.ExecuteDebug` → серверная сборка `Mantis.LVision.DBAccess.Users.dll`), собственной реализации проверки пароля нет |
+| `Mantis.LVision.DBAccess.Users.dll` | 13 | **`CCrypto.cs`**, `SecurityServer.cs`, `Security.cs`, `LicDetails.cs` | **`CCrypto.cs` разобран и ПОДТВЕРЖДЁН** — это алгоритм шифрования `LV_Users.usr_Password` (AES-256-CBC, фиксированные ключ/IV в коде, свой Base64 с багом). `SecurityServer.cs` в этой сборке — про лицензию, ещё не читали (возможен дубликат логики из `LVMain/SecurityServer.cs`, не проверено) |
+| `Mantis.LVision.Users.dll` | 47 | `CUserInfo.cs`, `CUserTools.cs` | `CUserInfo.cs` — просто DTO. `CUserTools.cs` — вспомогательные функции интерфейса (деревья, гриды), **не содержит вход/проверку пароля**. Не рецензировано: `frmManageUsers.cs`, `frmChangePassword_Design.cs`, `UsersComponent.cs` — вероятные кандидаты на логику смены/проверки пароля при следующем шаге |
+| `Mantis.LVision.Common.dll` | 100 | — | Декомпилировано, содержимое НЕ рецензировано в чате |
+| `Mantis.LVision.Login.dll` | 16 | `Mantis.LVision.Login/frmLogin.cs`, `frmNewLogin.cs`, `frmChangePassword.cs`, `frmChangePassword_Design.cs`, `LoginTextBox.cs` | UI входа и смены пароля разобран. `frmLogin`/`frmNewLogin` выбирают ЦР и логистическую площадку, получают данные пользователя через `WsUsers`, обрабатывают истёкший пароль и загружают категории; новая форма также учитывает тип входа и настройку доступа к площадкам. `frmChangePassword` проверяет заполнение/совпадение нового пароля и вызывает `WsUsers.ChangeUserPassword`. Это клиентский UI, а не реализация проверки/хранения пароля: `Mantis.LVision.Proxy.dll/WsUsers.cs` маршрутизирует вызовы к `Mantis.LVision.DBAccess.Users.dll`. Серверную реализацию методов авторизации/смены пароля в этой задаче не разбирали; шифрование `CCrypto.cs` задокументировано отдельно выше. Ресурсные и сгенерированные файлы просмотрены лишь на предмет состава, не построчно |
 
 ## Не заполненные (пустые) папки
 
-Все остальные ~300 папок верхнего уровня (`*.dll`, `LVMain.exe`-соседи вроде отчётов,
-модулей парсел-интеграций и т.д.) содержат только `.gitkeep` и пустой `tree`.
+286 остальных папок верхнего уровня содержат только `.gitkeep` и пустой `tree`.
 Decompile-ить их стоит по мере необходимости, не все сразу.
 
 ## Файлы в корне репозитория
